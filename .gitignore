@@ -1,0 +1,26 @@
+# Data — never committed. Obtained from dunnhumby on request.
+data/
+*.csv
+
+# Secrets
+.env
+*.pgpass
+config.local.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Office temp files
+~$*

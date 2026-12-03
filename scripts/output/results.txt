@@ -1,0 +1,95 @@
+============================================================
+TRANSACTION_DATA
+============================================================
+rows: 2595732
+columns: ['HOUSEHOLD_KEY', 'BASKET_ID', 'DAY', 'PRODUCT_ID', 'QUANTITY', 'SALES_VALUE', 'STORE_ID', 'RETAIL_DISC', 'TRANS_TIME', 'WEEK_NO', 'COUPON_DISC', 'COUPON_MATCH_DISC']
+distinct households: 2500
+distinct baskets: 276484
+distinct products: 92339
+distinct stores: 582
+day range: 1 - 711
+week range: 1 - 102
+
+sales_value: min 0.00 median 2.00 mean 3.10 max 840.00
+negative or zero sales_value rows: 18850
+negative quantity rows: 0
+quantity: median 1.0 max 89638
+
+active weeks per household: min 1 median 50 mean 49.6 max 102
+households active in <26 weeks: 543
+households active in 90+ weeks: 136
+week span (last-first) per household: median 89
+
+weekly spend: min 5211 median 84937 max 113193
+weekly active households: min 88 median 1313 max 1428
+
+first 6 weeks:
+            spend  baskets   hh
+WEEK_NO                        
+1         5211.16      142   88
+2        10821.35      324  175
+3        13498.20      482  228
+4        15965.99      545  270
+5        20139.82      757  370
+6        24923.90      861  433
+last 6 weeks:
+             spend  baskets    hh
+WEEK_NO                          
+97        88839.26     2913  1332
+98        98949.62     3037  1384
+99       101363.92     2851  1325
+100       93063.10     2793  1313
+101       84407.25     2682  1269
+102       71968.63     2383  1205
+
+pre-campaign window (day < 224):
+  rows: 627727  households: 2496  weeks: 33
+RETAIL_DISC: nonzero 1303062 (50.2%)  min -180.00 max 3.99
+COUPON_DISC: nonzero 36422 (1.4%)  min -55.93 max 0.00
+COUPON_MATCH_DISC: nonzero 17449 (0.7%)  min -7.70 max 0.00
+
+============================================================
+CAUSAL_DATA
+============================================================
+rows: 36786524
+columns: ['PRODUCT_ID', 'STORE_ID', 'WEEK_NO', 'DISPLAY', 'MAILER']
+distinct products: 68377
+distinct stores: 115
+week range: 9 - 101
+
+display value counts:
+DISPLAY
+0    21038745
+9     2699467
+5     2575289
+7     2362118
+3     2073738
+6     1816021
+2     1812840
+1     1102141
+A      713180
+4      592985
+
+mailer value counts:
+MAILER
+A    17106789
+0    11534183
+D     4467453
+H     1560395
+F     1077549
+J      306924
+L      301327
+C      291059
+X      120823
+Z       19453
+P         569
+
+product-store pairs: 3934433
+pairs observed in 10+ weeks: 1249702
+pairs that SWITCH display status: 1348976
+pairs that SWITCH mailer status: 1189330
+pairs with 10+ weeks AND a display switch: 822851
+
+product-store pairs in transactions: 940071
+pairs in causal_data: 3934433
+overlap: 590018
